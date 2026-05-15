@@ -1,0 +1,108 @@
+import type { MonsterDefinition } from '@/types/game'
+
+export const BASE_MONSTERS: MonsterDefinition[] = [
+  {
+    id: 'slime',
+    name: 'Slime',
+    hp: 20,
+    attack: 4,
+    block: 0,
+    goldMin: 2,
+    goldMax: 4,
+    floorLevel: 1,
+    isBoss: false,
+    expansion: 'base',
+  },
+  {
+    id: 'rat_king',
+    name: 'Rat King',
+    hp: 15,
+    attack: 6,
+    block: 2,
+    goldMin: 3,
+    goldMax: 5,
+    floorLevel: 1,
+    isBoss: false,
+    expansion: 'base',
+  },
+  {
+    id: 'skeleton',
+    name: 'Skeleton',
+    hp: 25,
+    attack: 5,
+    block: 2,
+    goldMin: 3,
+    goldMax: 6,
+    floorLevel: 1,
+    isBoss: false,
+    expansion: 'base',
+  },
+  {
+    id: 'dark_gnome',
+    name: 'Dark Gnome',
+    hp: 30,
+    attack: 7,
+    block: 0,
+    goldMin: 5,
+    goldMax: 8,
+    floorLevel: 2,
+    isBoss: false,
+    expansion: 'base',
+  },
+  {
+    id: 'shadow_wolf',
+    name: 'Shadow Wolf',
+    hp: 28,
+    attack: 9,
+    block: 3,
+    goldMin: 6,
+    goldMax: 10,
+    floorLevel: 2,
+    isBoss: false,
+    expansion: 'base',
+  },
+  {
+    id: 'orc_warrior',
+    name: 'Orc Warrior',
+    hp: 40,
+    attack: 10,
+    block: 4,
+    goldMin: 8,
+    goldMax: 12,
+    floorLevel: 3,
+    isBoss: false,
+    expansion: 'base',
+  },
+  {
+    id: 'fire_elemental',
+    name: 'Fire Elemental',
+    hp: 35,
+    attack: 12,
+    block: 0,
+    goldMin: 10,
+    goldMax: 15,
+    floorLevel: 3,
+    isBoss: false,
+    expansion: 'base',
+  },
+  {
+    id: 'dragon_whelp',
+    name: 'Dragon Whelp',
+    hp: 60,
+    attack: 14,
+    block: 5,
+    goldMin: 20,
+    goldMax: 30,
+    floorLevel: 3,
+    isBoss: true,
+    expansion: 'base',
+  },
+]
+
+export function getMonsterForFloor(floor: number, isBoss: boolean = false): MonsterDefinition | null {
+  const candidates = BASE_MONSTERS.filter(
+    (m) => m.floorLevel === floor && m.isBoss === isBoss
+  )
+  if (candidates.length === 0) return null
+  return { ...candidates[Math.floor(Math.random() * candidates.length)] }
+}
